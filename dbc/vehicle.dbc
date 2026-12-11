@@ -1,0 +1,49 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_: ADAS BODY POWERTRAIN TESTER
+
+BO_ 256 VehicleSpeed: 8 POWERTRAIN
+ SG_ Speed : 0|16@1+ (0.01,0) [0|300] "km/h" ADAS,BODY
+ SG_ Gear : 16|4@1+ (1,0) [0|8] "" ADAS,BODY
+ SG_ Counter : 52|4@1+ (1,0) [0|15] "" ADAS,BODY
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" ADAS,BODY
+
+BO_ 288 MotorStatus: 8 POWERTRAIN
+ SG_ MotorTorque : 0|16@1- (0.1,0) [-500|500] "Nm" ADAS
+ SG_ MotorTemp : 16|8@1+ (1,-40) [-40|215] "degC" ADAS,BODY
+ SG_ Counter : 52|4@1+ (1,0) [0|15] "" ADAS
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" ADAS
+
+BO_ 512 AdasStatus: 8 ADAS
+ SG_ AccState : 0|3@1+ (1,0) [0|4] "" POWERTRAIN,BODY
+ SG_ SetSpeed : 8|8@1+ (1,0) [0|200] "km/h" POWERTRAIN
+ SG_ LaneKeepActive : 16|1@1+ (1,0) [0|1] "" BODY
+ SG_ Counter : 52|4@1+ (1,0) [0|15] "" POWERTRAIN,BODY
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" POWERTRAIN,BODY
+
+BO_ 768 BodyStatus: 8 BODY
+ SG_ DoorOpen : 0|1@1+ (1,0) [0|1] "" ADAS,POWERTRAIN
+ SG_ BrakePedal : 1|1@1+ (1,0) [0|1] "" ADAS,POWERTRAIN
+ SG_ TurnSignal : 2|2@1+ (1,0) [0|3] "" ADAS
+ SG_ Counter : 52|4@1+ (1,0) [0|15] "" ADAS,POWERTRAIN
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" ADAS,POWERTRAIN
+
+CM_ BO_ 256 "Sent every 10 ms by powertrain";
+CM_ BO_ 288 "Sent every 20 ms by powertrain";
+CM_ BO_ 512 "Sent every 20 ms by ADAS";
+CM_ BO_ 768 "Sent every 100 ms by body controller";
+
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 10000;
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_ "GenMsgCycleTime" BO_ 256 10;
+BA_ "GenMsgCycleTime" BO_ 288 20;
+BA_ "GenMsgCycleTime" BO_ 512 20;
+BA_ "GenMsgCycleTime" BO_ 768 100;
+
+VAL_ 512 AccState 0 "Off" 1 "Standby" 2 "Active" 3 "Override" 4 "Fault" ;
+VAL_ 256 Gear 0 "P" 1 "R" 2 "N" 3 "D" ;
+VAL_ 768 TurnSignal 0 "Off" 1 "Left" 2 "Right" 3 "Hazard" ;
